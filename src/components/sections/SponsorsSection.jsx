@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../../content/site';
 import { SPONSORS_DATA } from '../../content/sponsors';
 import { Button } from '../ui/Button';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 function SponsorSlot({ slot, heightClass }) {
@@ -56,29 +57,31 @@ export function SponsorsSection() {
       className="reveal-section relative border-b border-[#34343C] bg-[#17171D] py-14 lg:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            headingId="sponsors-heading"
-            eyebrow={SPONSORS_DATA.eyebrow}
-            title={SPONSORS_DATA.title}
-            subtitle={SPONSORS_DATA.subtitle}
-          />
+        <Reveal>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              headingId="sponsors-heading"
+              eyebrow={SPONSORS_DATA.eyebrow}
+              title={SPONSORS_DATA.title}
+              subtitle={SPONSORS_DATA.subtitle}
+            />
 
-          <Button
-            as="a"
-            href={ctaHref}
-            variant="primary"
-            size="md"
-            className="self-start lg:self-end"
-          >
-            <span>{SPONSORS_DATA.ctaLabel}</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </Button>
-        </div>
+            <Button
+              as="a"
+              href={ctaHref}
+              variant="primary"
+              size="md"
+              className="self-start lg:self-end"
+            >
+              <span>{SPONSORS_DATA.ctaLabel}</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </Button>
+          </div>
+        </Reveal>
 
         <div className="mt-12 space-y-10">
-          {SPONSORS_DATA.tiers.map((tier) => (
-            <div key={tier.id}>
+          {SPONSORS_DATA.tiers.map((tier, tierIndex) => (
+            <Reveal key={tier.id} delay={Math.min((tierIndex + 1) * 100, 400)}>
               <div className="mb-3 flex items-center justify-between border-b border-[#34343C] pb-2">
                 <span className="font-hud text-xs text-[#E7E7EA] sm:text-sm">{tier.name}</span>
                 <span className="font-mono text-xs text-[#A8A8B2]">
@@ -87,30 +90,37 @@ export function SponsorsSection() {
               </div>
 
               <div className={`grid gap-4 ${tier.columnsClass}`}>
-                {tier.slots.map((slot) => (
-                  <SponsorSlot
+                {tier.slots.map((slot, slotIndex) => (
+                  <Reveal
                     key={slot.id}
-                    slot={slot}
-                    heightClass={tier.slotHeightClass}
-                  />
+                    variant="scale"
+                    delay={Math.min(((slotIndex % 4) + 1) * 100, 400)}
+                  >
+                    <SponsorSlot
+                      slot={slot}
+                      heightClass={tier.slotHeightClass}
+                    />
+                  </Reveal>
                 ))}
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
-        <div className="chamfer-sm mt-10 flex flex-col items-start justify-between gap-4 border border-[#34343C] bg-[#101014] px-6 py-5 sm:flex-row sm:items-center">
-          <p className="heading-card text-[#E7E7EA]">
-            {SPONSORS_DATA.closingLine}
-          </p>
-          <a
-            href={ctaHref}
-            className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#FF6E7A] uppercase hover:underline sm:text-sm"
-          >
-            <span>BECOME A STRATEGIC ALLY</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-        </div>
+        <Reveal delay={200}>
+          <div className="chamfer-sm mt-10 flex flex-col items-start justify-between gap-4 border border-[#34343C] bg-[#101014] px-6 py-5 sm:flex-row sm:items-center">
+            <p className="heading-card text-[#E7E7EA]">
+              {SPONSORS_DATA.closingLine}
+            </p>
+            <a
+              href={ctaHref}
+              className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#FF6E7A] uppercase hover:underline sm:text-sm"
+            >
+              <span>BECOME A STRATEGIC ALLY</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

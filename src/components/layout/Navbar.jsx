@@ -57,11 +57,33 @@ export function Navbar({ activeSection = 'home' }) {
                   key={link.id}
                   href={`#${link.id}`}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative py-2 font-mono text-xs uppercase tracking-[0.12em] whitespace-nowrap transition-colors duration-150 ${
+                  className={`group relative inline-flex items-center gap-1.5 py-2 font-mono text-xs uppercase tracking-[0.12em] whitespace-nowrap transition-colors duration-150 ${
                     isActive ? 'font-semibold text-[#E7E7EA]' : 'text-[#A8A8B2] hover:text-[#E7E7EA]'
                   }`}
                 >
-                  {link.label}
+                  <span
+                    aria-hidden="true"
+                    className={`text-[#FF4655] transition-opacity duration-150 ${
+                      isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-75'
+                    }`}
+                  >
+                    [
+                  </span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="hud-blink h-1.5 w-1.5 bg-[#FF4655]"
+                    />
+                  )}
+                  <span>{link.label}</span>
+                  <span
+                    aria-hidden="true"
+                    className={`text-[#FF4655] transition-opacity duration-150 ${
+                      isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-75'
+                    }`}
+                  >
+                    ]
+                  </span>
                   {isActive && (
                     <span
                       aria-hidden="true"

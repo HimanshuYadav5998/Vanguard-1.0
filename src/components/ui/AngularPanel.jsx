@@ -13,7 +13,7 @@ export function AngularPanel({
 
   return (
     <Component
-      className={`${chamferClass} border border-[#34343C] bg-[#25252B] ${className}`}
+      className={`tactical-card ${chamferClass} border border-[#34343C] bg-[#25252B] ${className}`}
       {...props}
     >
       {children}

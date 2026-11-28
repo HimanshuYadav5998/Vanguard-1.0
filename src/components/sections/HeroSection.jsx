@@ -9,6 +9,7 @@ import heroWebp1600 from '../../assets/optimized/scene-plaza-hologram-1600.webp'
 import { SITE_CONFIG } from '../../content/site';
 import { Button } from '../ui/Button';
 import { RegisterButton } from '../ui/RegisterButton';
+import { Reveal } from '../ui/Reveal';
 
 function getCountdownParts(targetISO) {
   if (!targetISO) return null;
@@ -64,62 +65,74 @@ export function HeroSection() {
 
         <div className="absolute inset-0 bg-gradient-to-r from-[#101014] via-[#101014]/82 to-[#101014]/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#101014] via-transparent to-[#101014]/60" />
+        <div className="tactical-grid-bg absolute inset-0 opacity-45" />
       </div>
 
       {/* Main Editorial Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-center px-4 pt-8 pb-8 sm:px-6 lg:px-8 lg:py-12">
         <div className="max-w-xl lg:max-w-2xl">
           {/* Eyebrow + Event Date */}
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span className="chamfer-sm inline-flex items-center border border-[#A82830] bg-[#A82830] px-3 py-1 font-mono text-xs font-semibold tracking-[0.16em] text-[#E7E7EA] uppercase">
-              ARENA BRIEFING
-            </span>
-            <span className="font-hud text-xs text-[#E7E7EA]">
-              {countdown ? `T-MINUS ${countdown}` : SITE_CONFIG.eventDateLabel}
-            </span>
-          </div>
+          <Reveal variant="wipe">
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <span className="chamfer-sm inline-flex items-center gap-2 border border-[#A82830] bg-[#A82830] px-3 py-1 font-mono text-xs font-semibold tracking-[0.16em] text-[#E7E7EA] uppercase">
+                <span aria-hidden="true" className="hud-blink h-1.5 w-1.5 bg-[#E7E7EA]" />
+                <span>ARENA BRIEFING</span>
+              </span>
+              <span className="font-hud text-xs text-[#E7E7EA]">
+                {countdown ? `T-MINUS ${countdown}` : SITE_CONFIG.eventDateLabel}
+              </span>
+            </div>
+          </Reveal>
 
           {/* Primary H1 — Max 2 lines on desktop */}
-          <h1 className="heading-hero max-w-[14ch] text-[#E7E7EA]">
-            {SITE_CONFIG.primaryTagline}
-          </h1>
+          <Reveal delay={100}>
+            <h1 className="heading-hero max-w-[14ch] text-[#E7E7EA]">
+              {SITE_CONFIG.primaryTagline}
+            </h1>
+          </Reveal>
 
           {/* Sub-headline with thin red structural bar */}
-          <div className="mt-3 flex items-center gap-3">
-            <span aria-hidden="true" className="h-6 w-1 shrink-0 bg-[#FF4655]" />
-            <p className="heading-hero-sub text-[#E7E7EA]">
-              {SITE_CONFIG.primarySubTagline}
-            </p>
-          </div>
+          <Reveal variant="wipe" delay={200}>
+            <div className="mt-3 flex items-center gap-3">
+              <span aria-hidden="true" className="h-6 w-1 shrink-0 bg-[#FF4655]" />
+              <p className="heading-hero-sub text-[#E7E7EA]">
+                {SITE_CONFIG.primarySubTagline}
+              </p>
+            </div>
+          </Reveal>
 
           {/* Lead Copy (>= 16px) */}
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-[#E7E7EA] sm:text-lg">
-            {SITE_CONFIG.heroDescription}
-          </p>
+          <Reveal delay={300}>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#E7E7EA] sm:text-lg">
+              {SITE_CONFIG.heroDescription}
+            </p>
+          </Reveal>
 
           {/* Action Row */}
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <RegisterButton
-              mode="primary"
-              size="md"
-              className="w-full px-5 text-xs tracking-[0.14em] sm:w-auto sm:px-7 sm:text-sm"
-            />
-            <Button
-              as="a"
-              href="#missions"
-              variant="outline"
-              size="md"
-              className="w-full px-5 text-xs tracking-[0.14em] sm:w-auto sm:px-7 sm:text-sm"
-            >
-              <span>{SITE_CONFIG.cta.exploreMissions}</span>
-              <ChevronDown className="h-4 w-4 text-[#FF6E7A]" aria-hidden="true" />
-            </Button>
-          </div>
+          <Reveal delay={400}>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <RegisterButton
+                mode="primary"
+                size="md"
+                className="w-full px-5 text-xs tracking-[0.14em] sm:w-auto sm:px-7 sm:text-sm"
+              />
+              <Button
+                as="a"
+                href="#missions"
+                variant="outline"
+                size="md"
+                className="w-full px-5 text-xs tracking-[0.14em] sm:w-auto sm:px-7 sm:text-sm"
+              >
+                <span>{SITE_CONFIG.cta.exploreMissions}</span>
+                <ChevronDown className="h-4 w-4 text-[#FF6E7A]" aria-hidden="true" />
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </div>
 
       {/* Bottom Confirmed Facts Strip — Always visible without scrolling at 1440x900 */}
-      <div className="relative z-10 border-t border-[#34343C] bg-[#101014]/94 backdrop-blur-sm">
+      <Reveal delay={500} className="relative z-10 border-t border-[#34343C] bg-[#101014]/94 backdrop-blur-sm">
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 divide-y divide-[#34343C] px-4 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:px-6 lg:grid-cols-4 lg:px-8">
           <div className="py-3.5 sm:pr-5">
             <p className="font-hud text-xs text-[#A8A8B2]">ORGANISED BY</p>
@@ -149,7 +162,7 @@ export function HeroSection() {
             </p>
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

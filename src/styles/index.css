@@ -70,6 +70,50 @@
 
 .chamfer-btn {
   clip-path: var(--chamfer-btn);
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.chamfer-btn:not(:disabled):not([aria-disabled='true'])::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chamfer-btn:not(:disabled):not([aria-disabled='true']):hover::after {
+  transform: translateX(120%);
+}
+
+.chamfer-btn:not(:disabled):not([aria-disabled='true']):active {
+  transform: scale(0.98);
+}
+
+/* Tactical Card & Panel Hover Micro-Interaction */
+.tactical-card {
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tactical-card:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(255, 70, 85, 0.55);
+  box-shadow: inset 0 0 24px rgba(255, 70, 85, 0.08);
 }
 
 .font-display-tactical {
@@ -176,4 +220,254 @@
 
 .skip-to-content:focus {
   top: 16px;
+}
+
+/* Tactical Scroll-Reveal Utilities */
+.reveal,
+.reveal-up,
+.reveal-left,
+.reveal-right,
+.reveal-scale,
+.reveal-wipe,
+.reveal-blur {
+  opacity: 0;
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal,
+.reveal-up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(28px, 0, 0);
+}
+
+.reveal-scale {
+  transform: scale(0.95);
+}
+
+.reveal-wipe {
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(0, 0, 0);
+  will-change: opacity, clip-path;
+}
+
+.reveal-blur {
+  filter: blur(6px);
+  transform: translate3d(0, 20px, 0);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible,
+.reveal-up.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible,
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+.reveal-wipe.is-visible {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  will-change: auto;
+}
+
+.reveal-blur.is-visible {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Masked Word Split-Text Motion */
+.split-word {
+  opacity: 0;
+  transform: translate3d(0, 110%, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.split-word.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* 3D Tilt Wrapper */
+.tilt-card {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+/* Panel & Drawer Entrance Micro-Animations */
+@keyframes panel-fade-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rule-panel-enter {
+  animation: panel-fade-slide 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.drawer-enter {
+  animation: drawer-slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.backdrop-enter {
+  animation: backdrop-fade-in 0.25s ease-out both;
+}
+
+.delay-100 {
+  transition-delay: 100ms;
+}
+
+.delay-200 {
+  transition-delay: 200ms;
+}
+
+.delay-300 {
+  transition-delay: 300ms;
+}
+
+.delay-400 {
+  transition-delay: 400ms;
+}
+
+.delay-500 {
+  transition-delay: 500ms;
+}
+
+/* Ambient Tactical Grid & Scanline */
+.tactical-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(52, 52, 60, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 52, 60, 0.2) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes tactical-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.tactical-scanline {
+  pointer-events: none;
+  position: fixed;
+  inset-x: 0;
+  top: 0;
+  z-index: 39;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 70, 85, 0.035) 50%,
+    transparent
+  );
+  animation: tactical-scan 9s linear infinite;
+  will-change: transform;
+}
+
+@keyframes hud-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+.hud-blink {
+  animation: hud-blink 1.4s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal-wipe,
+  .reveal-blur,
+  .split-word {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    filter: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .tactical-card,
+  .tilt-card,
+  .chamfer-btn,
+  .chamfer-btn::after {
+    transition: none;
+  }
+
+  .tactical-card:hover,
+  .tilt-card:hover {
+    transform: none;
+  }
+
+  .chamfer-btn:not(:disabled):not([aria-disabled='true']):active {
+    transform: none;
+  }
+
+  .tactical-scanline,
+  .hud-blink,
+  .rule-panel-enter,
+  .drawer-enter,
+  .backdrop-enter {
+    animation: none;
+  }
+
+  .tactical-scanline {
+    display: none;
+  }
 }

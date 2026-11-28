@@ -1,14 +1,49 @@
-import React from 'react';
+import React, { useRef } from 'react';
 
 export function Button({
   as = 'button',
   variant = 'primary',
   size = 'md',
+  magnetic = false,
   className = '',
   children,
+  onMouseMove,
+  onMouseLeave,
   ...props
 }) {
   const Component = as;
+  const elRef = useRef(null);
+  const canMagnetRef = useRef(null);
+
+  const isMagnetic =
+    magnetic && variant !== 'disabled' && !props.disabled;
+
+  const checkCanMagnet = () => {
+    if (canMagnetRef.current !== null) return canMagnetRef.current;
+    if (typeof window === 'undefined') return false;
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    canMagnetRef.current = fine && !reduced;
+    return canMagnetRef.current;
+  };
+
+  const handleMouseMove = (e) => {
+    onMouseMove?.(e);
+    if (!isMagnetic || !checkCanMagnet()) return;
+    const el = elRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+    const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+    el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+  };
+
+  const handleMouseLeave = (e) => {
+    onMouseLeave?.(e);
+    if (!isMagnetic) return;
+    const el = elRef.current;
+    if (el) el.style.transform = '';
+  };
 
   const sizeClasses = {
     sm: 'px-4 py-2 text-xs tracking-[0.14em]',
@@ -33,7 +68,10 @@ export function Button({
 
   return (
     <Component
-      className={`chamfer-btn relative inline-flex items-center justify-center gap-2.5 font-mono uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#FF4655] focus-visible:outline-offset-2 ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
+      ref={elRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`chamfer-btn relative inline-flex items-center justify-center gap-2.5 font-mono uppercase focus-visible:outline-2 focus-visible:outline-[#FF4655] focus-visible:outline-offset-2 ${sizeClasses[size]} ${variantClasses[variant]} ${className}`}
       {...props}
     >
       {children}

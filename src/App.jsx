@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { IntroSequence } from './components/intro/IntroSequence';
 import { Navbar } from './components/layout/Navbar';
 import { MobileRegisterBar } from './components/layout/MobileRegisterBar';
+import { ScrollProgressBar } from './components/layout/ScrollProgressBar';
 import { HeroSection } from './components/sections/HeroSection';
 import { AboutSection } from './components/sections/AboutSection';
 
@@ -113,48 +114,6 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!introDone) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let ctx;
-    let cancelled = false;
-    let frame = null;
-
-    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
-      ([{ default: gsap }, { ScrollTrigger }]) => {
-        if (cancelled) return;
-        gsap.registerPlugin(ScrollTrigger);
-        frame = window.requestAnimationFrame(() => {
-          ctx = gsap.context(() => {
-            gsap.utils.toArray('.reveal-section').forEach((section) => {
-              const rect = section.getBoundingClientRect();
-              if (rect.top < window.innerHeight * 0.9) return;
-              gsap.from(section, {
-                y: 16,
-                opacity: 0,
-                duration: 0.36,
-                ease: 'power2.out',
-                clearProps: 'transform,opacity',
-                scrollTrigger: {
-                  trigger: section,
-                  start: 'top 88%',
-                  once: true,
-                },
-              });
-            });
-          }, appRef);
-        });
-      }
-    );
-
-    return () => {
-      cancelled = true;
-      if (frame !== null) window.cancelAnimationFrame(frame);
-      ctx?.revert();
-    };
-  }, [introDone]);
-
   return (
     <div ref={appRef} className="relative min-h-screen bg-[#101014] text-[#E7E7EA]">
       <a href="#main-content" className="skip-to-content">
@@ -163,6 +122,10 @@ export default function App() {
 
       {/* Static subtle 3.5% film grain overlay */}
       <div aria-hidden="true" className="film-grain-overlay" />
+      {/* Subtle ambient tactical scanline */}
+      <div aria-hidden="true" className="tactical-scanline" />
+      {/* Fixed 2px top HUD scroll progress bar */}
+      <ScrollProgressBar />
 
       {/* 6.5s Entry Sequence (plays once per session) */}
       <IntroSequence onDone={() => setIntroDone(true)} />

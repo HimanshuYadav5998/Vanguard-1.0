@@ -1,5 +1,7 @@
 import React from 'react';
 import { SITE_CONFIG } from '../../content/site';
+import { CountUp } from '../ui/CountUp';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 export function VisionSection() {
@@ -15,14 +17,14 @@ export function VisionSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Sticky Editorial Column */}
           <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
+            <Reveal variant="left" className="lg:sticky lg:top-28">
               <SectionHeading
                 headingId="vision-heading"
                 eyebrow={vision.eyebrow}
                 title={vision.title}
               />
 
-              <div className="chamfer-md mt-6 border border-[#34343C] bg-[#101014] p-6">
+              <div className="tactical-card chamfer-md mt-6 border border-[#34343C] bg-[#101014] p-6">
                 <p className="font-hud text-xs text-[#FF6E7A]">
                   {vision.visionTitle}
                 </p>
@@ -37,28 +39,32 @@ export function VisionSection() {
                   {vision.campaignNote}
                 </p>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* Right Column: 5 Numbered Mission Statements */}
           <div className="lg:col-span-7">
-            <div className="mb-3 flex items-center justify-between border-b border-[#34343C] pb-3">
-              <span className="font-hud text-xs text-[#A8A8B2]">
-                MISSION DIRECTIVES
-              </span>
-              <span className="font-mono text-xs text-[#A8A8B2]">
-                01 — 05
-              </span>
-            </div>
+            <Reveal>
+              <div className="mb-3 flex items-center justify-between border-b border-[#34343C] pb-3">
+                <span className="font-hud text-xs text-[#A8A8B2]">
+                  MISSION DIRECTIVES
+                </span>
+                <span className="font-mono text-xs text-[#A8A8B2]">
+                  01 — 05
+                </span>
+              </div>
+            </Reveal>
 
             <ol className="divide-y divide-[#34343C]">
-              {vision.missions.map((item) => (
-                <li
+              {vision.missions.map((item, index) => (
+                <Reveal
+                  as="li"
                   key={item.num}
+                  delay={Math.min(index * 100, 400)}
                   className="group grid grid-cols-1 gap-2 py-5 sm:grid-cols-[72px_1fr] sm:items-baseline sm:gap-5"
                 >
                   <span className="heading-numeral text-[#A8A8B2] transition-colors duration-200 group-hover:text-[#FF4655]">
-                    {item.num}
+                    <CountUp value={item.num} />
                   </span>
                   <div>
                     <h3 className="heading-card text-[#E7E7EA]">
@@ -68,7 +74,7 @@ export function VisionSection() {
                       {item.body}
                     </p>
                   </div>
-                </li>
+                </Reveal>
               ))}
             </ol>
           </div>

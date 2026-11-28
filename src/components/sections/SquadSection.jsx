@@ -9,6 +9,7 @@ import verdaWebp640 from '../../assets/optimized/char-verda-640.webp';
 import verdaWebp1080 from '../../assets/optimized/char-verda-1080.webp';
 import { SITE_CONFIG } from '../../content/site';
 import { RegisterButton } from '../ui/RegisterButton';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 function CharacterPortrait({ name, division, accent, avif640, avif1080, webp640, webp1080, alt }) {
@@ -65,7 +66,7 @@ export function SquadSection() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
           {/* Desktop Left Character: AXIOM */}
-          <div className="hidden lg:col-span-3 lg:block">
+          <Reveal variant="left" className="hidden lg:col-span-3 lg:block">
             <CharacterPortrait
               name="AXIOM"
               division="UNIT 01 // TECH"
@@ -76,10 +77,10 @@ export function SquadSection() {
               webp1080={axiomWebp1080}
               alt="AXIOM character artwork representing technology"
             />
-          </div>
+          </Reveal>
 
           {/* Center Roster & Squad Slots (1 to 3 Members) */}
-          <div className="lg:col-span-6">
+          <Reveal delay={100} className="lg:col-span-6">
             <SectionHeading
               headingId="squad-heading"
               eyebrow={squad.eyebrow}
@@ -124,7 +125,7 @@ export function SquadSection() {
                 return (
                   <div
                     key={item.slot}
-                    className={`chamfer-sm border border-[#34343C] ${borderBar} bg-[#101014] px-5 py-4`}
+                    className={`tactical-card chamfer-sm border border-[#34343C] ${borderBar} bg-[#101014] px-5 py-4`}
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 className="heading-card text-[#E7E7EA]">
@@ -153,10 +154,10 @@ export function SquadSection() {
               </div>
               <RegisterButton mode="squad" size="md" className="shrink-0" />
             </div>
-          </div>
+          </Reveal>
 
           {/* Desktop Right Character: VERDA */}
-          <div className="hidden lg:col-span-3 lg:block">
+          <Reveal variant="right" delay={200} className="hidden lg:col-span-3 lg:block">
             <CharacterPortrait
               name="VERDA"
               division="UNIT 02 // NATURE"
@@ -167,7 +168,7 @@ export function SquadSection() {
               webp1080={verdaWebp1080}
               alt="VERDA character artwork representing nature and sustainability"
             />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
