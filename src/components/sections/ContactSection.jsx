@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2, Mail, Send } from 'lucide-react';
 import { FORM_ENDPOINT, SITE_CONFIG } from '../../content/site';
 import { Button } from '../ui/Button';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -118,7 +119,7 @@ export function ContactSection() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left Organiser Block */}
-          <div className="lg:col-span-5">
+          <Reveal variant="left" className="lg:col-span-5">
             <SectionHeading
               headingId="contact-heading"
               eyebrow="ESTABLISH COMMUNICATION"
@@ -179,10 +180,10 @@ export function ContactSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Form */}
-          <div className="lg:col-span-7">
+          <Reveal variant="right" delay={200} className="lg:col-span-7">
             <div className="chamfer-lg border border-[#34343C] bg-[#101014] p-6 sm:p-10">
               <div className="mb-6 flex items-center justify-between border-b border-[#34343C] pb-4">
                 <span className="font-hud text-xs text-[#E7E7EA]">
@@ -379,7 +380,7 @@ export function ContactSection() {
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

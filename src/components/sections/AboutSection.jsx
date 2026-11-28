@@ -6,6 +6,7 @@ import aerialWebp480 from '../../assets/optimized/arena-aerial-480.webp';
 import aerialWebp960 from '../../assets/optimized/arena-aerial-960.webp';
 import aerialWebp1600 from '../../assets/optimized/arena-aerial-1600.webp';
 import { SITE_CONFIG } from '../../content/site';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 export function AboutSection() {
@@ -20,7 +21,7 @@ export function AboutSection() {
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-5">
+          <Reveal variant="left" className="lg:col-span-5">
             <SectionHeading
               headingId="about-heading"
               eyebrow={about.eyebrow}
@@ -47,10 +48,10 @@ export function AboutSection() {
                 </div>
               ))}
             </dl>
-          </div>
+          </Reveal>
 
           {/* Right Offset Campus Aerial Artwork */}
-          <div className="relative lg:col-span-7 lg:pl-6">
+          <Reveal variant="right" delay={200} className="relative lg:col-span-7 lg:pl-6">
             <div
               aria-hidden="true"
               className="chamfer-lg absolute -top-4 -right-2 bottom-4 left-4 hidden border border-[#34343C] bg-[#17171D] sm:block lg:left-10"
@@ -92,7 +93,7 @@ export function AboutSection() {
                 </span>
               </figcaption>
             </figure>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

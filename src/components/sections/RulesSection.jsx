@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Check, Clock } from 'lucide-react';
 import { RULES_OF_ENGAGEMENT } from '../../content/rules';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 export function RulesSection() {
@@ -39,20 +40,23 @@ export function RulesSection() {
       className="reveal-section relative border-b border-[#34343C] bg-[#101014] py-14 lg:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          headingId="rules-heading"
-          eyebrow="RULES OF ENGAGEMENT"
-          title="RULES OF ENGAGEMENT."
-          subtitle="Confirmed rules are published here; remaining categories are marked to be announced."
-        />
+        <Reveal>
+          <SectionHeading
+            headingId="rules-heading"
+            eyebrow="RULES OF ENGAGEMENT"
+            title="RULES OF ENGAGEMENT."
+            subtitle="Confirmed rules are published here; remaining categories are marked to be announced."
+          />
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[340px_1fr] lg:gap-8">
           {/* Tab List */}
-          <div
-            role="tablist"
-            aria-label="Rules categories"
-            className="flex flex-wrap gap-2 lg:flex-col lg:gap-2"
-          >
+          <Reveal variant="left" delay={100}>
+            <div
+              role="tablist"
+              aria-label="Rules categories"
+              className="flex flex-wrap gap-2 lg:flex-col lg:gap-2"
+            >
             {RULES_OF_ENGAGEMENT.map((rule, index) => {
               const isSelected = rule.id === activeRule.id;
               return (
@@ -94,16 +98,18 @@ export function RulesSection() {
                 </button>
               );
             })}
-          </div>
+            </div>
+          </Reveal>
 
           {/* Active Rule Panel */}
-          <div
-            id={`rule-panel-${activeRule.id}`}
-            role="tabpanel"
-            aria-labelledby={`rule-tab-${activeRule.id}`}
-            tabIndex={0}
-            className="chamfer-lg flex flex-col justify-between border border-[#34343C] bg-[#25252B] p-6 sm:p-8"
-          >
+          <Reveal variant="right" delay={200} className="flex">
+            <div
+              id={`rule-panel-${activeRule.id}`}
+              role="tabpanel"
+              aria-labelledby={`rule-tab-${activeRule.id}`}
+              tabIndex={0}
+              className="chamfer-lg flex w-full flex-col justify-between border border-[#34343C] bg-[#25252B] p-6 sm:p-8"
+            >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#34343C] pb-4">
                 <div>
@@ -157,7 +163,8 @@ export function RulesSection() {
                   : 'STATUS: TO BE ANNOUNCED'}
               </p>
             </div>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

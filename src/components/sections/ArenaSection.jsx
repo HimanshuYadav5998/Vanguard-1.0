@@ -8,6 +8,7 @@ import mapWebp960 from '../../assets/optimized/map-hud-minimap-960.webp';
 import mapWebp1600 from '../../assets/optimized/map-hud-minimap-1600.webp';
 import { ARENA_DATA } from '../../content/arena';
 import { Button } from '../ui/Button';
+import { Reveal } from '../ui/Reveal';
 import { SectionHeading } from '../ui/SectionHeading';
 
 function TacticalPinSvg({ color }) {
@@ -38,32 +39,35 @@ export function ArenaSection() {
       className="reveal-section relative border-b border-[#34343C] bg-[#17171D] py-14 lg:py-20"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            headingId="arena-heading"
-            eyebrow={ARENA_DATA.eyebrow}
-            title={ARENA_DATA.title}
-            subtitle="Hosted at the Kalpana Chawla Block and the ABES Engineering College Auditorium."
-          />
+        <Reveal>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              headingId="arena-heading"
+              eyebrow={ARENA_DATA.eyebrow}
+              title={ARENA_DATA.title}
+              subtitle="Hosted at the Kalpana Chawla Block and the ABES Engineering College Auditorium."
+            />
 
-          <Button
-            as="a"
-            href={ARENA_DATA.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="crimson"
-            size="md"
-            className="self-start lg:self-end"
-          >
-            <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>OPEN IN GOOGLE MAPS</span>
-            <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          </Button>
-        </div>
+            <Button
+              as="a"
+              href={ARENA_DATA.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="crimson"
+              size="md"
+              className="self-start lg:self-end"
+            >
+              <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>OPEN IN GOOGLE MAPS</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </Button>
+          </div>
+        </Reveal>
 
         {/* Tactical Minimap + Venue Blocks Sidebar */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_380px]">
-          <div className="chamfer-lg relative overflow-hidden border border-[#34343C] bg-[#101014]">
+          <Reveal variant="left" delay={100} className="flex">
+            <div className="chamfer-lg relative w-full overflow-hidden border border-[#34343C] bg-[#101014]">
             <div className="relative aspect-[1600/813] w-full">
               <picture>
                 <source
@@ -161,10 +165,12 @@ export function ArenaSection() {
                 DECORATIVE MAP
               </span>
             </div>
-          </div>
+            </div>
+          </Reveal>
 
           {/* Venue Logistics & Callouts Ledger */}
-          <aside className="chamfer-md flex flex-col justify-between border border-[#34343C] bg-[#101014] p-6">
+          <Reveal variant="right" delay={200} className="flex">
+            <aside className="tactical-card chamfer-md flex w-full flex-col justify-between border border-[#34343C] bg-[#101014] p-6">
             <div>
               <p className="font-hud text-xs text-[#FF6E7A]">
                 CONFIRMED VENUE
@@ -212,7 +218,8 @@ export function ArenaSection() {
                 ))}
               </ul>
             </div>
-          </aside>
+            </aside>
+          </Reveal>
         </div>
       </div>
     </section>

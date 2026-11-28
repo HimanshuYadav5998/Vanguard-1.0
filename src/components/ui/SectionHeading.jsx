@@ -1,4 +1,5 @@
 import React from 'react';
+import { SplitTextReveal } from './SplitTextReveal';
 
 export function SectionHeading({
   eyebrow,
@@ -20,12 +21,12 @@ export function SectionHeading({
           </span>
         </div>
       )}
-      <h2
+      <SplitTextReveal
+        as="h2"
         id={headingId}
+        text={title}
         className="heading-section max-w-3xl text-[#E7E7EA]"
-      >
-        {title}
-      </h2>
+      />
       {subtitle && (
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#A8A8B2]">
           {subtitle}
