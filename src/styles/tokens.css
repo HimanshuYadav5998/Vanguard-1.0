@@ -1,0 +1,52 @@
+:root {
+  /* Core Tactical Palette */
+  --obsidian: #101014;
+  --obsidian-elevated: #17171D;
+  --gunmetal: #25252B;
+  --gunmetal-line: #34343C;
+  --platinum: #E7E7EA;
+  --ash: #A8A8B2;
+
+  /* Brand & Character Accents */
+  --vanguard-red: #FF4655;       /* Small hot accents: register CTA, active nav, thin rules */
+  --vanguard-red-deep: #A82830;  /* Sampled logo crimson: large fills and brand surfaces */
+  --vanguard-crimson-dark: #4E1018;
+  --axiom-cyan: #36D6E7;         /* Tech motif & AXIOM only */
+  --verda-green: #7CFF4F;        /* Eco motif & VERDA only */
+
+  /* Typography Families */
+  --font-display: 'Big Shoulders Display', sans-serif;
+  --font-sans: 'Barlow', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Unified Heading Scale */
+  --text-hero: clamp(2.25rem, 1.2rem + 4.2vw, 4.75rem);
+  --leading-hero: 0.95;
+  --text-hero-sub: clamp(1.25rem, 0.9rem + 1.8vw, 2.25rem);
+  --leading-hero-sub: 1;
+  --text-section: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+  --leading-section: 1;
+  --text-card: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  --leading-card: 1.05;
+  --text-numeral: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+  --text-prize-pool: clamp(1.85rem, 1.15rem + 2.4vw, 3.25rem);
+  --text-prize-amount: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+
+  /* Chamfer Geometry (clip-paths) */
+  --chamfer-sm: polygon(
+    8px 0, 100% 0, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 0 100%, 0 8px
+  );
+  --chamfer-md: polygon(
+    14px 0, 100% 0, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 0 100%, 0 14px
+  );
+  --chamfer-lg: polygon(
+    24px 0, 100% 0, 100% calc(100% - 24px),
+    calc(100% - 24px) 100%, 0 100%, 0 24px
+  );
+  --chamfer-btn: polygon(
+    10px 0, 100% 0, 100% calc(100% - 10px),
+    calc(100% - 10px) 100%, 0 100%, 0 10px
+  );
+}
